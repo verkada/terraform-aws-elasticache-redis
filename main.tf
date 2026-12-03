@@ -189,6 +189,8 @@ resource "aws_elasticache_replication_group" "default" {
   data_tiering_enabled       = var.data_tiering_enabled
   auto_minor_version_upgrade = var.auto_minor_version_upgrade
   auth_token_update_strategy = local.auth_token_update_strategy
+  network_type               = var.network_type
+  ip_discovery               = var.ip_discovery
 
   dynamic "log_delivery_configuration" {
     for_each = var.log_delivery_configuration

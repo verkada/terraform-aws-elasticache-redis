@@ -289,3 +289,15 @@ variable "auth_token_update_strategy" {
     error_message = "auth_token_update_strategy must be one of SET, ROTATE, DELETE, or null"
   }
 }
+
+variable "network_type" {
+  type        = string
+  default     = null
+  description = "IP versions for the replication group. Valid values: ipv4, ipv6, dual_stack. ElastiCache sets this at creation only."
+}
+
+variable "ip_discovery" {
+  type        = string
+  default     = null
+  description = "IP version that the replication group advertises to clients. Valid values: ipv4, ipv6."
+}
